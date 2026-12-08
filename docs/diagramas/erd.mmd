@@ -1,0 +1,117 @@
+erDiagram
+    users {
+        bigint id PK
+        string name
+        string email UK
+        string password "hash bcrypt"
+        string role "admin | analyst"
+        boolean is_active
+        string api_token_hash UK "SHA-256"
+        timestamp last_login_at
+    }
+    data_sources {
+        bigint id PK
+        string name UK
+        string host
+        int port
+        string database
+        string username
+        text password "cifrada"
+        text context_notes
+        json few_shot_examples
+        boolean is_active
+        boolean is_demo
+        bigint created_by FK
+    }
+    data_source_user {
+        bigint id PK
+        bigint data_source_id FK
+        bigint user_id FK
+    }
+    schema_tables {
+        bigint id PK
+        bigint data_source_id FK
+        string name
+        text description
+        boolean is_enabled
+    }
+    schema_columns {
+        bigint id PK
+        bigint schema_table_id FK
+        string name
+        string data_type
+        boolean is_primary
+        text description
+        boolean is_enabled
+    }
+    schema_relations {
+        bigint id PK
+        bigint data_source_id FK
+        bigint from_column_id FK
+        bigint to_column_id FK
+        boolean is_inferred
+    }
+    queries {
+        bigint id PK
+        bigint user_id FK
+        bigint data_source_id FK
+        bigint parent_id FK "seguimiento"
+        text question
+        string approach
+        text final_sql
+        string status
+        json validation
+        int row_count
+        decimal cost_usd
+    }
+    experiments {
+        bigint id PK
+        string name
+        text research_question
+        bigint data_source_id FK
+        json approaches
+        decimal temperature
+        bigint created_by FK
+    }
+    experiment_cases {
+        bigint id PK
+        bigint experiment_id FK
+        text question
+        text expected_sql
+        string difficulty
+    }
+    experiment_runs {
+        bigint id PK
+        bigint experiment_id FK
+        bigint experiment_case_id FK
+        string approach
+        boolean is_valid
+        boolean is_executed
+        boolean is_correct
+        string error_type
+    }
+    audit_logs {
+        bigint id PK
+        bigint user_id FK
+        string action
+        string entity_type
+        bigint entity_id
+        string ip
+        timestamp created_at
+    }
+
+    users ||--o{ queries : "realiza"
+    users ||--o{ data_source_user : "tiene acceso"
+    data_sources ||--o{ data_source_user : "es accedida"
+    users ||--o{ data_sources : "crea (created_by)"
+    users ||--o{ audit_logs : "genera"
+    data_sources ||--o{ schema_tables : "tiene"
+    schema_tables ||--o{ schema_columns : "tiene"
+    data_sources ||--o{ schema_relations : "define"
+    schema_columns ||--o{ schema_relations : "origen / destino"
+    data_sources ||--o{ queries : "recibe"
+    queries ||--o{ queries : "seguimiento (parent_id)"
+    data_sources ||--o{ experiments : "evalúa"
+    experiments ||--o{ experiment_cases : "contiene"
+    experiments ||--o{ experiment_runs : "produce"
+    experiment_cases ||--o{ experiment_runs : "se ejecuta como"

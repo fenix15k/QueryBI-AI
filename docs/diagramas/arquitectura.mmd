@@ -1,0 +1,30 @@
+flowchart TB
+    subgraph CLIENTE["Cliente (navegador)"]
+        UI["Interfaz Blade + Tailwind + Alpine.js<br/>Chart.js (gráficos)"]
+        EXT["Aplicaciones externas<br/>(API REST + token Bearer)"]
+    end
+
+    subgraph SERVIDOR["Servidor — contenedores Docker"]
+        NGINX["Nginx<br/>(servidor web)"]
+        subgraph LARAVEL["PHP-FPM · Laravel 11 (MVC)"]
+            MW["Middleware<br/>auth · role · api.token · throttle"]
+            CTRL["Controladores + Form Requests<br/>(validación de entradas)"]
+            SVC["Servicios de dominio<br/>TextToSqlService · PromptBuilder<br/>SqlValidator · QueryExecutor<br/>ExperimentRunner"]
+            MODEL["Modelos Eloquent"]
+        end
+    end
+
+    subgraph DATOS["Capa de datos — MySQL 8"]
+        APPDB[("BD propia: querybi<br/>usuarios, esquema, historial,<br/>experimentos, auditoría")]
+        TARGETDB[("BD consultada: ventas_demo<br/>usuario SOLO SELECT")]
+    end
+
+    IA["Proveedor de IA<br/>Claude (Anthropic) / API compatible OpenAI"]
+
+    UI -->|HTTP / JSON| NGINX
+    EXT -->|HTTPS + JSON| NGINX
+    NGINX --> MW --> CTRL --> SVC
+    CTRL --> MODEL --> APPDB
+    SVC <-->|"prompt + esquema ⇄ SQL propuesto"| IA
+    SVC -->|SQL ya validado| TARGETDB
+    SVC --> MODEL

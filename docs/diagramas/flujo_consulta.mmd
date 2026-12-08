@@ -1,0 +1,12 @@
+flowchart LR
+    U["Usuario"] -->|pregunta| C["Controlador<br/>(AskQueryRequest)"]
+    C --> T["TextToSqlService"]
+    T --> G["SqlGenerator"]
+    G --> P["PromptBuilder<br/>(según enfoque)"]
+    G --> A[("Proveedor de IA")]
+    G -->|SQL propuesto| V["SqlValidator"]
+    V -- rechazado --> R[("queries<br/>status = rejected")]
+    V -- válido --> X["QueryExecutor<br/>usuario SOLO SELECT"]
+    X --> D[("Base consultada")]
+    X --> R2[("queries<br/>resultado + trazas")]
+    R2 --> UI["Tabla · gráficos · CSV"]

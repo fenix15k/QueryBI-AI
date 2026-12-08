@@ -1,0 +1,26 @@
+flowchart LR
+    LOGIN["Iniciar sesión"] --> DASH["Panel"]
+    REG["Crear cuenta"] --> DASH
+    LOGIN -.-> REG
+    DASH --> CONS["Consultar"]
+    DASH --> HIST["Historial"]
+    DASH --> REP["Reportes"]
+    DASH --> PERF["Mi perfil"]
+    CONS --> RES["Resultado:<br/>tabla · gráfico · CSV<br/>editar SQL · valorar"]
+    HIST --> DET["Detalle de consulta<br/>(reproducibilidad)"]
+    HIST -->|eliminar| HIST
+    DET --> CONS
+    PERF --> TOK["Token de API"]
+    PERF --> PASS["Cambiar contraseña"]
+    subgraph ADMIN["Administración (solo rol admin)"]
+        FUE["Fuentes y esquema"] --> FUEF["Nueva / editar fuente"]
+        FUE --> ESQ["Editor de esquema<br/>relaciones · contexto · accesos"]
+        EXP["Experimentos"] --> EXPF["Nuevo / editar experimento"]
+        EXP --> EXPD["Casos · ejecución · métricas"]
+        USU["Usuarios"] --> USUF["Nuevo / editar usuario"]
+        AUD["Auditoría"]
+    end
+    DASH --> FUE
+    DASH --> EXP
+    DASH --> USU
+    DASH --> AUD

@@ -1,0 +1,52 @@
+<?php
+
+return [
+    'accepted' => 'Debe aceptar :attribute.',
+    'array' => ':attribute debe ser una lista.',
+    'between' => [
+        'array' => ':attribute debe tener entre :min y :max elementos.',
+        'numeric' => ':attribute debe estar entre :min y :max.',
+        'string' => ':attribute debe tener entre :min y :max caracteres.',
+    ],
+    'boolean' => ':attribute debe ser verdadero o falso.',
+    'confirmed' => 'La confirmación de :attribute no coincide.',
+    'different' => ':attribute y :other deben ser diferentes.',
+    'email' => ':attribute debe ser un correo electrónico válido.',
+    'exists' => 'El valor seleccionado en :attribute no es válido.',
+    'file' => ':attribute debe ser un archivo.',
+    'in' => 'El valor seleccionado en :attribute no es válido.',
+    'integer' => ':attribute debe ser un número entero.',
+    'max' => [
+        'array' => ':attribute no debe tener más de :max elementos.',
+        'file' => ':attribute no debe superar :max kilobytes.',
+        'numeric' => ':attribute no debe ser mayor que :max.',
+        'string' => ':attribute no debe superar los :max caracteres.',
+    ],
+    'mimes' => ':attribute debe ser un archivo de tipo: :values.',
+    'min' => [
+        'array' => ':attribute debe tener al menos :min elementos.',
+        'numeric' => ':attribute debe ser al menos :min.',
+        'string' => ':attribute debe tener al menos :min caracteres.',
+    ],
+    'numeric' => ':attribute debe ser un número.',
+    'regex' => 'El formato de :attribute no es válido.',
+    'required' => 'El campo :attribute es obligatorio.',
+    'string' => ':attribute debe ser texto.',
+    'unique' => ':attribute ya está en uso.',
+    'password' => [
+        'letters' => ':attribute debe contener al menos una letra.',
+        'mixed' => ':attribute debe contener mayúsculas y minúsculas.',
+        'numbers' => ':attribute debe contener al menos un número.',
+        'symbols' => ':attribute debe contener al menos un símbolo.',
+        'uncompromised' => ':attribute apareció en una filtración de datos; elija otra.',
+    ],
+    'min_password' => 'La contraseña debe tener al menos 8 caracteres.',
+    'attributes' => [
+        'name' => 'nombre', 'email' => 'correo', 'password' => 'contraseña', 'current_password' => 'contraseña actual',
+        'role' => 'rol', 'host' => 'servidor', 'port' => 'puerto', 'database' => 'base de datos', 'username' => 'usuario',
+        'question' => 'pregunta', 'sql' => 'SQL', 'expected_sql' => 'SQL de referencia', 'difficulty' => 'dificultad',
+        'research_question' => 'pregunta de investigación', 'hypothesis' => 'hipótesis', 'approaches' => 'enfoques',
+        'temperature' => 'temperatura', 'data_source_id' => 'fuente de datos', 'description' => 'descripción',
+        'context_notes' => 'contexto de negocio', 'file' => 'archivo',
+    ],
+];
